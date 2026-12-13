@@ -14,13 +14,33 @@ const dateInput = $("reminderDate");
 const priorityInput = $("reminderPriority");
 const list = $("reminderList");
 
+// Android widget synchronization
+window.syncRemindersToAndroid = function () {
+  try {
+    if (
+      window.RememberAndroid &&
+      typeof window.RememberAndroid.saveReminders === "function"
+    ) {
+      window.RememberAndroid.saveReminders(
+        JSON.stringify(reminders)
+      );
+    }
+  } catch (error) {
+    console.error("Android widget sync failed:", error);
+  }
+};
+
 function loadReminders() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved.filter(item =>
-      item && typeof item.id === "string" &&
-      typeof item.title === "string"
-    ) : [];
+
+    return Array.isArray(saved)
+      ? saved.filter(item =>
+          item &&
+          typeof item.id === "string" &&
+          typeof item.title === "string"
+        )
+      : [];
   } catch {
     return [];
   }
@@ -29,6 +49,10 @@ function loadReminders() {
 function saveReminders() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+
+    // Update Android home-screen widget
+    window.syncRemindersToAndroid();
+
     return true;
   } catch {
     alert("Unable to save reminders. Check your browser storage.");
@@ -66,6 +90,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const title = titleInput.value.trim();
+
   if (!title) {
     titleInput.focus();
     return;
@@ -284,7 +309,7 @@ function render() {
 
   filtered.sort((a, b) => {
     if (a.pinned !== b.pinned) return b.pinned - a.pinned;
-    if (a.completed !== b.completed) return a.completed - b.completed;
+    if (a.completed !== b.completed) return b.completed - a.completed;
 
     if (a.date && b.date) return a.date.localeCompare(b.date);
     if (a.date) return -1;
@@ -335,6 +360,12 @@ $("todayDate").textContent = new Date().toLocaleDateString("en-IN", {
 
 // Initial render
 render();
+
+// Initial Android widget synchronization.
+// This runs again after the Android bridge is available.
+window.addEventListener("load", () => {
+  window.syncRemindersToAndroid();
+});
 
 // Register service worker
 if ("serviceWorker" in navigator) {
