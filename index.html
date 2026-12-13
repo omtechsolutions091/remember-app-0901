@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Your personal reminder board. Remember everything that matters.">
+  <title>Remember – Your Personal Reminder Board</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">✓</span>
+        <span>Remember<span class="brand-dot">.</span></span>
+      </a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-label">YOUR PERSONAL SPACE</div>
+        <h1>Don't forget<br><span>anything.</span></h1>
+        <p>Keep everything important in one place.</p>
+        <div class="date-display" id="todayDate"></div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalCount">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="pendingCount">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="completedCount">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </section>
+
+      <section class="add-section">
+        <button class="add-btn" id="openForm">
+          <span class="plus">+</span>
+          <span>Add something to remember</span>
+        </button>
+
+        <form class="reminder-form hidden" id="reminderForm">
+          <div class="form-heading">
+            <h2 id="formTitle">New reminder</h2>
+            <button type="button" class="close-btn" id="closeForm">✕</button>
+          </div>
+
+          <label for="reminderTitle">What do you want to remember?</label>
+          <input id="reminderTitle" type="text"
+            placeholder="e.g. Submit scholarship Xerox copies" maxlength="120" required>
+
+          <label for="reminderNote">Additional details (optional)</label>
+          <textarea id="reminderNote" rows="3"
+            placeholder="Add any extra details..." maxlength="500"></textarea>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="reminderDate">Date (optional)</label>
+              <input type="date" id="reminderDate">
+            </div>
+            <div class="form-field">
+              <label for="reminderPriority">Priority</label>
+              <select id="reminderPriority">
+                <option value="normal">Normal</option>
+                <option value="important">Important</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="save-btn" type="submit" id="saveBtn">Save reminder</button>
+        </form>
+      </section>
+
+      <section class="reminders-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">YOUR MEMORY BOARD</span>
+            <h2>Your reminders</h2>
+          </div>
+          <span class="reminder-total" id="listCount">0 items</span>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="⌕  Search reminders...">
+          <select id="filterSelect" aria-label="Filter reminders">
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div id="reminderList" class="reminder-list"></div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <h3>Nothing here yet</h3>
+          <p>Add something you don't want to forget.</p>
+          <button id="emptyAddBtn">+ Create your first reminder</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for your peace of mind.</span>
+      <span>Remember<span class="brand-dot">.</span></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
